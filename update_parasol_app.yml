@@ -1,0 +1,15 @@
+---
+- name: Update parasol-app to latest version
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Update parasol-app package to latest version
+      ansible.builtin.dnf:
+        name: parasol-app
+        state: latest
+      register: update_result
+
+    - name: Show update result
+      ansible.builtin.debug:
+        msg: "parasol-app update: {{ update_result.changed | ternary('updated successfully', 'already at latest version') }}"
